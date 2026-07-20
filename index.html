@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisioterapeuta | Tratamento e Reabilitação</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons para ícones modernos e limpos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* 1. Variáveis baseadas na especificação */
+        :root {
+            /* Paleta Principal */
+            --background-page: #F7F7F8;
+            --background-subtle: #EDEEF1;
+            --border-light: #E0E2E6;
+            --border-medium: #C9CDD2;
+            --text-disabled: #94979E;
+            --text-muted: #61646B;
+            --text-secondary: #44454C;
+            --text-strong: #24242A;
+            --text-primary: #1B1B21;
+            --text-heading: #121218;
+            --surface: #FFFFFF;
+            --dark-surface: #121218;
+
+            /* Cores de Destaque */
+            --green-light: #F6FDE6;
+            --green-strong: #83CA16;
+            --blue-light: #EEF5FE;
+            --blue-strong: #2563EA;
+            --purple-light: #F4F2FE;
+            --purple-strong: #8624FF;
+            --orange-light: #FFF7EF;
+            --orange-strong: #E35013;
+            --cyan-light: #EBFDFE;
+            --cyan-strong: #0890B0;
+            --red-light: #FFF3F4;
+            --red-strong: #E22F3B;
+
+            /* Espaçamento */
+            --space-1: 4px;
+            --space-2: 6px;
+            --space-3: 8px;
+            --space-4: 10px;
+            --space-5: 12px;
+            --space-6: 16px;
+            --space-7: 24px;
+            --space-8: 32px;
+            --space-9: 40px;
+            --space-10: 48px;
+            --space-11: 64px;
+            --space-12: 96px;
+
+            /* Raios de borda */
+            --radius-small: 6px;
+            --radius-button: 8px;
+            --radius-card-sm: 12px;
+            --radius-card: 16px;
+            --radius-section: 24px;
+            --radius-feature: 32px;
+            --radius-pill: 999px;
+
+            /* Layout */
+            --container-max: 1200px;
+            --page-padding-desktop: 24px;
+            --section-gap: 96px;
+            --content-gap: 64px;
+        }
+
+        /* 2. Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--background-page);
+            color: var(--text-secondary);
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* 3. Tipografia */
+        h1, h2 {
+            font-family: 'Lora', serif;
+            color: var(--text-heading);
+            font-weight: 600;
+        }
+
+        h3, h4, h5, h6 {
+            font-family: 'Instrument Sans', sans-serif;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        h1 { font-size: 56px; line-height: 64px; letter-spacing: -1.12px; }
+        h2 { font-size: 36px; line-height: 48px; letter-spacing: -0.72px; }
+        h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.48px; }
+        h4 { font-size: 20px; line-height: 30px; letter-spacing: -0.80px; }
+        h5 { font-size: 18px; line-height: 28px; letter-spacing: -0.54px; font-weight: 600; }
+        h6 { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+        
+        p.large { font-size: 18px; line-height: 28px; letter-spacing: -0.36px; }
+        p.small { font-size: 14px; line-height: 20px; }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 4. Estrutura e Layout */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--page-padding-desktop);
+        }
+
+        section {
+            padding: var(--section-gap) 0;
+        }
+        
+        .section-header {
+            margin-bottom: var(--content-gap);
+            max-width: 480px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            background: var(--background-subtle);
+            color: var(--text-strong);
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: var(--space-4);
+        }
+
+        /* 5. Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            font-family: 'Instrument Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--dark-surface);
+            color: var(--surface);
+            border-radius: var(--radius-button);
+            padding: var(--space-3) var(--space-6);
+            min-height: 36px;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--background-subtle);
+            color: var(--text-primary);
+            border-radius: var(--radius-button);
+            padding: var(--space-3) var(--space-6);
+            border: none;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border-light);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            border-radius: var(--radius-button);
+            padding: var(--space-3) 14px;
+            border: none;
+        }
+        
+        .btn-ghost:hover {
+            background: var(--background-subtle);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-button);
+            padding: var(--space-3) var(--space-6);
+        }
+        
+        .btn-outline:hover {
+            background: var(--background-subtle);
+        }
+
+        /* 6. Navegação Desktop */
+        header {
+            position: fixed;
+            top: var(--space-6);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 680px;
+            z-index: 1000;
+            padding: 0 var(--space-6);
+            animation: slideDown 0.6s ease forwards;
+        }
+
+        .nav-inner {
+            background: var(--surface);
+            height: 52px;
+            border-radius: var(--radius-card-sm);
+            padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-heading);
+            letter-spacing: -0.36px;
+            font-family: 'Instrument Sans', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-2);
+            align-items: center;
+        }
+
+        .nav-links a {
+            height: 36px;
+        }
+
+        /* 7. Hero Section */
+        .hero {
+            padding-top: 180px; 
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            margin-bottom: var(--space-6);
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero p.large {
+            max-width: 480px;
+            margin-bottom: var(--space-8);
+            color: var(--text-muted);
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--space-4);
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        /* 8. Sobre Mim */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--content-gap);
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: var(--radius-section);
+            overflow: hidden;
+            background: var(--border-light);
+            aspect-ratio: 4/5;
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-text h2 {
+            margin-bottom: var(--space-6);
+        }
+        
+        .about-text p {
+            margin-bottom: var(--space-6);
+        }
+
+        /* 9. Serviços / Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-7);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--background-subtle);
+            border-radius: var(--radius-card);
+            padding: var(--space-7);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-light);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.03);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-small);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-6);
+            font-size: 24px;
+        }
+
+        .card h3 {
+            margin-bottom: var(--space-3);
+        }
+
+        /* 10. Resultados (Depoimentos) */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-7);
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            border: 1px solid var(--background-subtle);
+            border-radius: var(--radius-card);
+            padding: var(--space-8);
+            transition: all 0.4s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .testimonial-text {
+            font-family: 'Lora', serif;
+            font-size: 20px;
+            line-height: 32px;
+            color: var(--text-primary);
+            margin-bottom: var(--space-8);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-pill);
+            background: var(--background-subtle);
+            object-fit: cover;
+        }
+
+        .author-info h6 {
+            color: var(--text-heading);
+            margin-bottom: 2px;
+        }
+        
+        .author-info span {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 11. Contato */
+        .contact-section {
+            background: var(--surface);
+            border-radius: var(--radius-section);
+            padding: var(--space-11) var(--space-11);
+            margin: var(--section-gap) 0;
+            border: 1px solid var(--border-light);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--content-gap);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: var(--space-4);
+        }
+        
+        .contact-info p {
+            margin-bottom: var(--space-8);
+            max-width: 400px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .contact-method-icon {
+            color: var(--text-primary);
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: var(--background-page);
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-5);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: var(--space-4) var(--space-5);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-small);
+            font-family: 'Instrument Sans', sans-serif;
+            font-size: 16px;
+            color: var(--text-primary);
+            background: var(--background-page);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--text-primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(18, 18, 24, 0.05);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 12. Footer */
+        .footer-wrapper {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--page-padding-desktop);
+            margin-bottom: var(--space-6);
+        }
+        
+        footer {
+            background: var(--surface);
+            border-radius: var(--radius-section);
+            padding: var(--space-3);
+        }
+        
+        .footer-inner {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: var(--space-8) var(--space-8) var(--space-6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: var(--space-6);
+            font-family: 'Lora', serif;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-pill);
+            background: var(--background-page);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 20px;
+        }
+        
+        .social-links a:hover {
+            background: var(--background-subtle);
+            transform: translateY(-2px);
+        }
+        
+        .footer-bottom {
+            width: 100%;
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 13. Animações e Classes Utilitárias */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .stagger-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu Botão */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* 14. Breakpoints / Responsivo */
+        @media (max-width: 809.98px) {
+            :root {
+                --section-gap: 64px;
+                --content-gap: 48px;
+                --page-padding-desktop: 16px;
+            }
+            
+            h1 { font-size: 40px; line-height: 48px; }
+            h2 { font-size: 28px; line-height: 36px; }
+            
+            header {
+                max-width: calc(100% - 32px);
+                top: var(--space-4);
+                padding: 0;
+            }
+            
+            .nav-links {
+                display: none; 
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                padding: var(--space-6);
+                border-radius: var(--radius-card);
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                border: 1px solid var(--border-light);
+                align-items: flex-start;
+            }
+            
+            .nav-links.mobile-active a {
+                width: 100%;
+                text-align: left;
+                padding: var(--space-4);
+                height: auto;
+            }
+            
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1; /* Imagem primeiro no mobile */
+            }
+            
+            .cards-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-section {
+                padding: var(--space-8) var(--space-6);
+            }
+            
+            .hero {
+                padding-top: 140px;
+                min-height: auto;
+                padding-bottom: 64px;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: var(--space-4);
+                text-align: center;
+            }
+            
+            .btn {
+                width: 100%; 
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .nav-inner .btn {
+                display: none;
+            }
+            
+            .nav-links.mobile-active .btn {
+                display: flex;
+                margin-top: var(--space-4);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header>
+        <div class="nav-inner">
+            <a href="#" class="logo">Fisioterapeuta</a>
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="nav-links" id="nav-menu">
+                <a href="#sobre" class="btn btn-ghost">Sobre</a>
+                <a href="#servicos" class="btn btn-ghost">Serviços</a>
+                <a href="#resultados" class="btn btn-ghost">Resultados</a>
+                <a href="#contato" class="btn btn-primary">Agendar Consulta</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="tag" style="opacity: 0; animation: fadeUp 0.8s ease forwards;">Fisioterapia Especializada</span>
+                <h1>Recupere sua mobilidade e viva sem dor.</h1>
+                <p class="large">Tratamento funcional focado na raiz do problema. Uma abordagem baseada em evidências para devolver sua qualidade de vida.</p>
+                <div class="hero-actions">
+                    <a href="#contato" class="btn btn-primary">
+                        Agendar Avaliação
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="#sobre" class="btn btn-secondary">Conhecer o Método</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="container reveal">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Cuidando do seu corpo com ciência e precisão.</h2>
+                <p class="large" style="color: var(--text-primary); margin-bottom: var(--space-4);">Meu objetivo não é apenas aliviar sintomas, mas sim tratar a verdadeira causa da sua dor.</p>
+                <p>Com anos de experiência clínica, desenvolvi uma metodologia focada em resultados reais. Combinando terapia manual avançada, exercícios terapêuticos e educação continuada, proporciono uma recuperação eficiente e sustentável.</p>
+                <div style="margin-top: var(--space-8); display: flex; gap: var(--space-6);">
+                    <div>
+                        <h2 style="font-family: 'Instrument Sans', sans-serif; letter-spacing: -1px; margin-bottom: 0;">10+</h2>
+                        <span class="small" style="color: var(--text-muted);">Anos de Experiência</span>
+                    </div>
+                    <div>
+                        <h2 style="font-family: 'Instrument Sans', sans-serif; letter-spacing: -1px; margin-bottom: 0;">2k+</h2>
+                        <span class="small" style="color: var(--text-muted);">Pacientes Recuperados</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=800" alt="Fisioterapeuta em atendimento clínico">
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="container reveal">
+        <div class="section-header">
+            <h2>Especialidades</h2>
+            <p class="large">Tratamentos altamente personalizados e desenhados especificamente para a sua condição clínica.</p>
+        </div>
+        
+        <div class="cards-grid">
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--blue-strong); background: var(--blue-light);">
+                    <i class="ph ph-bone"></i>
+                </div>
+                <h3>Ortopedia</h3>
+                <p class="small">Reabilitação pós-operatória, tratamento de fraturas e lesões articulares com foco em recuperação total.</p>
+            </div>
+            
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--green-strong); background: var(--green-light);">
+                    <i class="ph ph-person-simple-run"></i>
+                </div>
+                <h3>Esportiva</h3>
+                <p class="small">Prevenção e tratamento ágil de lesões relacionadas ao esporte para otimizar seu desempenho atlético.</p>
+            </div>
+            
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--orange-strong); background: var(--orange-light);">
+                    <i class="ph ph-activity"></i>
+                </div>
+                <h3>Terapia Manual</h3>
+                <p class="small">Técnicas manuais especializadas para alívio imediato da dor e melhora da mobilidade articular.</p>
+            </div>
+            
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--purple-strong); background: var(--purple-light);">
+                    <i class="ph ph-person-simple-walk"></i>
+                </div>
+                <h3>Reeducação Postural</h3>
+                <p class="small">Correção de desequilíbrios posturais que causam dores crônicas, focando em alinhamento funcional.</p>
+            </div>
+            
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--cyan-strong); background: var(--cyan-light);">
+                    <i class="ph ph-first-aid"></i>
+                </div>
+                <h3>Dor Crônica</h3>
+                <p class="small">Abordagem biopsicossocial atualizada para o manejo e redução de dores persistentes no corpo.</p>
+            </div>
+            
+            <div class="card stagger-item">
+                <div class="card-icon" style="color: var(--red-strong); background: var(--red-light);">
+                    <i class="ph ph-heartbeat"></i>
+                </div>
+                <h3>Geriatria</h3>
+                <p class="small">Fisioterapia preventiva para a terceira idade, garantindo autonomia, força e prevenção de quedas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="resultados" class="container reveal">
+        <div class="section-header">
+            <h2>O que dizem os pacientes</h2>
+            <p class="large">Histórias reais de recuperação, superação e retorno à qualidade de vida desejada.</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card stagger-item">
+                <p class="testimonial-text">"Após meses sofrendo com dores na lombar que me impediam de trabalhar normalmente, encontrei a abordagem certa. Em poucas semanas, retomei minha rotina sem dor."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" alt="Mariana" class="author-avatar">
+                    <div class="author-info">
+                        <h6>Mariana Silva</h6>
+                        <span>Tratamento de Dor Lombar</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card stagger-item">
+                <p class="testimonial-text">"A recuperação do meu joelho após a cirurgia foi incrivelmente eficiente. O acompanhamento rigoroso e os exercícios me deram segurança para voltar a correr."</p>
+                <div class="testimonial-author">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Carlos" class="author-avatar">
+                    <div class="author-info">
+                        <h6>Carlos Eduardo</h6>
+                        <span>Reabilitação Pós-Cirúrgica</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="container reveal">
+        <div class="contact-section">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Pronto para iniciar sua recuperação?</h2>
+                    <p class="large">Entre em contato para agendar uma avaliação clínica detalhada. Atendimento dedicado e exclusivo.</p>
+                    
+                    <div style="margin-top: var(--space-8);">
+                        <div class="contact-method">
+                            <div class="contact-method-icon">
+                                <i class="ph ph-whatsapp-logo"></i>
+                            </div>
+                            <div>
+                                <h6>WhatsApp / Telefone</h6>
+                                <p class="small" style="color: var(--text-muted);">(00) 90000-0000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-method-icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <h6>Email Institucional</h6>
+                                <p class="small" style="color: var(--text-muted);">contato@fisioterapeuta.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-method-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <h6>Consultório</h6>
+                                <p class="small" style="color: var(--text-muted);">Av. da Saúde, 1000 - Sala 402<br>Centro Médico, Cidade - UF</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Em breve entraremos em contato.');">
+                        <div class="form-group">
+                            <label for="name" style="display:block; margin-bottom: 8px; font-weight: 500; font-size: 14px;">Nome completo</label>
+                            <input type="text" id="name" class="form-control" placeholder="Como prefere ser chamado?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" style="display:block; margin-bottom: 8px; font-weight: 500; font-size: 14px;">WhatsApp</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="(00) 00000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" style="display:block; margin-bottom: 8px; font-weight: 500; font-size: 14px;">Descreva brevemente seu caso</label>
+                            <textarea id="message" class="form-control" placeholder="Qual a sua principal queixa ou motivo da consulta?..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-4);">
+                            Solicitar Agendamento
+                            <i class="ph ph-paper-plane-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-wrapper reveal">
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-logo">Fisioterapeuta</div>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+                </div>
+                <div class="footer-bottom">
+                    <span>&copy; 2026 Fisioterapeuta. Todos os direitos reservados.</span>
+                    <div style="display: flex; gap: var(--space-6);">
+                        <a href="#" style="transition: color 0.2s;">Privacidade</a>
+                        <a href="#" style="transition: color 0.2s;">Termos de Uso</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menu Mobile Toggle
+            const menuBtn = document.getElementById('mobile-menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const menuIcon = menuBtn.querySelector('i');
+
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('mobile-active');
+                if (navMenu.classList.contains('mobile-active')) {
+                    menuIcon.classList.replace('ph-list', 'ph-x');
+                } else {
+                    menuIcon.classList.replace('ph-x', 'ph-list');
+                }
+            });
+
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('mobile-active');
+                    menuIcon.classList.replace('ph-x', 'ph-list');
+                });
+            });
+
+            // 2. Observer para animações de Reveal (fade e slide para cima)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 3. Observer para Itens em Cascata (Stagger - Cards e Depoimentos)
+            const staggerItems = document.querySelectorAll('.stagger-item');
+            
+            const staggerObserver = new IntersectionObserver((entries, observer) => {
+                let delay = 0;
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('active');
+                        }, delay);
+                        delay += 100; // Incrementa o delay para efeito cascata
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            staggerItems.forEach(item => {
+                staggerObserver.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
